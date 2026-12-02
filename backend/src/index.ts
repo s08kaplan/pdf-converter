@@ -1,5 +1,4 @@
 import express from 'express';
-import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
 import process from "node:process";
@@ -9,7 +8,6 @@ import { dbConnection } from './configs/dbConnection.js';
 import { ENV } from './configs/envHandler.js';
 import pdfRoutes from './routes/conversion.route.js';
 
-process.loadEnvFile(".env");
 
 const app = express();
 
@@ -29,7 +27,7 @@ app.get('/health', (req, res) => {
 
 app.use('/', pdfRoutes);
 
-const PORT = ENV.PORT || 5000;
+const PORT = ENV.PORT || 2345;
 
 // Initialize Database and Start Server
 const initDbConnection = async () => {
